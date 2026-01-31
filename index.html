@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ReelFun | Premium Reels & Games</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAWUlEQVR4nGNgGAWjYBSMglEwCkbBKBgMAAsw/M8ax4hO9kQ1sGAYGPD/j2qgI6qBjqgGOqIa6IhqoCMqGo9qoCOqgY6oBjqiGuiIaqAjqoGOqAY6ohroCADpRwCUVvTR/AAAAABJRU5ErkJggg==">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Navigation Bar -->
+        <nav class="nav-bar">
+            <div class="nav-left">
+                <div class="logo">ReelFun</div>
+                <div class="live-indicator">
+                    <span class="live-dot"></span>
+                    <span class="live-text">LIVE</span>
+                    <span class="viewers">12.5K watching</span>
+                </div>
+            </div>
+            <div class="nav-right">
+                <button class="icon-btn" id="searchBtn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="icon-btn" id="notificationsBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Reels Container -->
+            <div class="reels-container" id="reelsContainer">
+                <!-- Reels will be dynamically inserted here -->
+            </div>
+
+            <!-- Game Container (Hidden by default) -->
+            <div class="games-container hidden" id="gamesContainer">
+                <h2 class="games-title">Offline Games</h2>
+                <div class="games-grid">
+                    <div class="game-card" data-game="tap-speed">
+                        <div class="game-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Tap Speed</h3>
+                        <p>Test your tapping speed</p>
+                        <div class="game-highscore">HS: 0</div>
+                    </div>
+                    <div class="game-card" data-game="reaction-test">
+                        <div class="game-icon">
+                            <i class="fas fa-stopwatch"></i>
+                        </div>
+                        <h3>Reaction Test</h3>
+                        <p>Measure your reaction time</p>
+                        <div class="game-highscore">HS: 0ms</div>
+                    </div>
+                    <div class="game-card" data-game="memory-tiles">
+                        <div class="game-icon">
+                            <i class="fas fa-th"></i>
+                        </div>
+                        <h3>Memory Tiles</h3>
+                        <p>Remember the pattern</p>
+                        <div class="game-highscore">HS: Level 0</div>
+                    </div>
+                    <div class="game-card" data-game="cricket-tap">
+                        <div class="game-icon">
+                            <i class="fas fa-baseball-bat-ball"></i>
+                        </div>
+                        <h3>Cricket Tap</h3>
+                        <p>Hit sixes and score runs</p>
+                        <div class="game-highscore">HS: 0 runs</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trending Container (Hidden by default) -->
+            <div class="trending-container hidden" id="trendingContainer">
+                <h2 class="trending-title">Trending Now</h2>
+                <div class="trending-list">
+                    <!-- Trending items will be dynamically inserted -->
+                </div>
+            </div>
+
+            <!-- Settings Container (Hidden by default) -->
+            <div class="settings-container hidden" id="settingsContainer">
+                <h2 class="settings-title">Settings</h2>
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <i class="fas fa-moon"></i>
+                            <span>Dark Mode</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="darkModeToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item" id="clearCacheBtn">
+                        <div class="setting-info">
+                            <i class="fas fa-trash"></i>
+                            <span>Clear Cache</span>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="setting-item" id="shareAppBtn">
+                        <div class="setting-info">
+                            <i class="fas fa-share-alt"></i>
+                            <span>Share App</span>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="setting-item" id="rateAppBtn">
+                        <div class="setting-info">
+                            <i class="fas fa-star"></i>
+                            <span>Rate App</span>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="setting-item" id="aboutBtn">
+                        <div class="setting-info">
+                            <i class="fas fa-info-circle"></i>
+                            <span>About</span>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Screens -->
+            <div class="game-screen hidden" id="gameScreen">
+                <div class="game-header">
+                    <button class="back-btn" id="gameBackBtn">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2 class="game-name" id="currentGameName">Game</h2>
+                </div>
+                <div class="game-area" id="gameArea">
+                    <!-- Game content will be dynamically inserted -->
+                </div>
+            </div>
+
+            <!-- About Modal -->
+            <div class="modal hidden" id="aboutModal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>About ReelFun</h3>
+                        <button class="modal-close" id="closeAboutModal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Version 1.0.0</p>
+                        <p>Enjoy unlimited reels and play offline games anytime, anywhere!</p>
+                        <p>No login required. No internet needed for games.</p>
+                        <p>All content is pre-loaded for your entertainment.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <button class="nav-btn active" data-page="home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-btn" data-page="games">
+                <i class="fas fa-gamepad"></i>
+                <span>Games</span>
+            </button>
+            <button class="nav-btn" data-page="trending">
+                <i class="fas fa-fire"></i>
+                <span>Trending</span>
+            </button>
+            <button class="nav-btn" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </button>
+        </div>
+
+        <!-- Reel Controls Overlay -->
+        <div class="reel-controls">
+            <div class="reel-side-controls">
+                <button class="control-btn profile-btn">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiM2MzZDQ0MiLz4KPHBhdGggZD0iTTIwIDIyQzIzLjMxMzcgMjIgMjYgMTkuMzEzNyAyNiAxNkMyNiAxMi42ODYzIDIzLjMxMzcgMTAgMjAgMTBDMTYuNjg2MyAxMCAxNCAxMi42ODYzIDE0IDE2QzE0IDE5LjMxMzcgMTYuNjg2MyAyMiAyMCAyMloiIGZpbGw9IiNGRkZGRkUiLz4KPHBhdGggZD0iTTI4IDI4QzI4IDI0LjY4NjMgMjQuNDE4MyAyMiAyMCAyMkMxNS41ODE3IDIyIDEyIDI0LjY4NjMgMTIgMjhIMjhWIjogZmlsbD0iI0ZGRkZGRSIvPgo8L3N2Zz4K" alt="User">
+                </button>
+                <button class="control-btn like-btn">
+                    <i class="fas fa-heart"></i>
+                    <span class="count">2.1K</span>
+                </button>
+                <button class="control-btn comment-btn">
+                    <i class="fas fa-comment"></i>
+                    <span class="count">452</span>
+                </button>
+                <button class="control-btn share-btn">
+                    <i class="fas fa-share"></i>
+                    <span class="count">189</span>
+                </button>
+                <button class="control-btn music-btn">
+                    <i class="fas fa-music"></i>
+                </button>
+            </div>
+            <div class="reel-bottom-controls">
+                <div class="reel-info">
+                    <div class="reel-author">@trendingnow</div>
+                    <div class="reel-description">Fun fact you didn't know! 😲</div>
+                    <div class="reel-tags">#funfact #didyouknow #trending</div>
+                </div>
+                <button class="follow-btn">Follow</button>
+            </div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div class="loading-screen" id="loadingScreen">
+            <div class="loader"></div>
+            <p>Loading reels...</p>
+        </div>
+
+        <!-- Ad Container (Hidden by default) -->
+        <div class="ad-container hidden" id="adContainer">
+            <div class="ad-label">Sponsored</div>
+            <!-- Adsterra Ad will be loaded here -->
+        </div>
+
+        <!-- Sticky Social Bar (Adsterra) -->
+        <div id="stickySocialBar">
+            <script src="https://pl28582640.effectivegatecpm.com/04/43/79/044379aab9bfd640753fde2e4fd03e6e.js"></script>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="script.js"></script>
+    
+    <!-- Inline script for immediate functionality -->
+    <script>
+        // PWA Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(err => {
+                    console.log('ServiceWorker registration failed: ', err);
+                });
+            });
+        }
+
+        // Generate manifest.json dynamically
+        const manifest = {
+            "name": "ReelFun",
+            "short_name": "ReelFun",
+            "description": "Premium Reels & Offline Games",
+            "start_url": "/",
+            "display": "standalone",
+            "background_color": "#000000",
+            "theme_color": "#000000",
+            "icons": [
+                {
+                    "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAWUlEQVR4nGNgGAWjYBSMglEwCkbBKBgMAAsw/M8ax4hO9kQ1sGAYGPD/j2qgI6qBjqgGOqIa6IhqoCMqGo9qoCOqgY6oBjqiGuiIaqAjqoGOqAY6ohroCADpRwCUVvTR/AAAAABJRU5ErkJggg==",
+                    "sizes": "192x192",
+                    "type": "image/png"
+                }
+            ]
+        };
+
+        const blob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
+        const manifestURL = URL.createObjectURL(blob);
+        document.querySelector('link[rel="manifest"]').href = manifestURL;
+    </script>
+</body>
+</html>
